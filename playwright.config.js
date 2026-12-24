@@ -4,7 +4,7 @@ require('dotenv').config();
 const { defineConfig } = require('@playwright/test');
 
 module.exports = defineConfig({
-  timeout: 500_000,
+  timeout: 400_000,
   testDir: './tests',
 
   fullyParallel: false,
@@ -17,7 +17,7 @@ module.exports = defineConfig({
     channel: 'chrome',
     headless: false,
     launchOptions: {
-  slowMo: 4000,
+  slowMo: 2000,
 },
     screenshot: 'only-on-failure',
     trace: 'retain-on-failure',

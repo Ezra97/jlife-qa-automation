@@ -23,13 +23,11 @@ The goal is to validate important shopping-cart and rental functionality, reprod
 npm install
 ```
 
-### 2. Install Playwright browsers
+### 2. Install Google Chrome
 
-```bash
-npx.cmd playwright install chromium
-```
+Make sure Google Chrome is installed on your computer.
 
-The project is configured to use the locally installed Google Chrome browser.
+The Playwright configuration uses the locally installed Google Chrome browser.
 
 ### 3. Configure test credentials
 
@@ -73,10 +71,8 @@ The browser runs in headed mode, allowing test execution to be observed.
 
 | Test ID | Description | Expected Result |
 |---|---|---|
-| TC-API-001 | Retrieve products using GET /products | API returns HTTP 200 and valid product data |
-| TC-API-002 | Send an empty POST request to /carts | API returns HTTP 404 |
-
-**API note:** The published API documentation does not list a `/carts` endpoint. TC-API-002 documents the observed 404 response as a negative API check; it is not being reported as a confirmed application defect.
+| TC-API-001 | Retrieve products using GET `/products` | API returns HTTP 200 and valid product data |
+| TC-API-002 | Retrieve a specific product using GET `/products/{productId}` | API returns HTTP 200 and the correct product information |
 
 ## Current Test Results
 
@@ -95,7 +91,7 @@ The automation suite currently contains **8 tests**.
 - TC-CART-002: Update product quantity.
 - TC-RENTAL-001: Verify rental duration selection.
 - TC-API-001: Retrieve products through the API.
-- TC-API-002: Verify the response to an empty POST request to `/carts`.
+- TC-API-002: Retrieve a specific product by ID through the API.
 
 ### Expected Failures – Known Defect Reproductions
 
@@ -145,7 +141,7 @@ If additional development time were available, I would prioritize:
 1. **Cross-browser testing:** Expand coverage to Chrome, Firefox, and Microsoft Edge.
 2. **Checkout automation:** Restore and automate the complete checkout flow once valid test credentials are available.
 3. **Additional negative scenarios:** Test invalid quantities, empty carts, and other cart validation scenarios.
-4. **API coverage:** Expand API testing when documented cart endpoints and expected responses are available.
+4. **API coverage:** Expand API testing with additional documented endpoints and validation scenarios.
 5. **Test-data isolation:** Improve test-data management to reduce interference from the shared demo environment.
 
 ## Conclusion
